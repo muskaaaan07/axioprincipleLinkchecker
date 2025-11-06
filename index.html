@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PW Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <div class="logo">Axio Principle</div>
+      <nav> 
+        <a id="navSingle" href="#single" onclick="return showSection('single')">Single Link Checker</a>
+        <a id="navBulk" href="#bulk" onclick="return showSection('bulk')">Bulk Link Checker</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="about-box">
+        <h3>This webpage is developed by<strong> Axio Principle Team</strong> to keep the track of PhysicsWallah Social Media</h3>
+        <p>This website is designed to keep the track of Social Media Links and make the process easier <br>
+          You can get all the data about the numbers of social media channels and easily check if any channel is official PhysicsWallah channel or not.   <br> For now this handles only Youtube, Instagram & Telegram Channels.
+        </p>
+        <hr>
+      </div>
+    </section>
+
+    <!-- Counts Section -->
+    <section class="totallinks" id="totallinks">
+      <div class="totallinks-box">
+        <h2>Total Official Channels</h2>
+        <section class="counts" id="counts">
+          <div class="card">
+            <i class="fab fa-youtube icon youtube"></i>
+            <h2>YouTube</h2>
+            <p id="yt-count"><span class="loader"></span></p>
+          </div>
+          <div class="card">
+            <i class="fab fa-instagram icon instagram"></i>
+            <h2>Instagram</h2>
+            <p id="insta-count"><span class="loader"></span></p>
+          </div>
+          <div class="card">
+            <i class="fab fa-telegram icon telegram"></i>
+            <h2>Telegram</h2>
+            <p id="tg-count"><span class="loader"></span></p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+
+    <!-- Single Link Checker -->
+    <section class="main-checkers" id="single">
+      <!-- YouTube Checker -->
+      <div class="checker-full-width">
+        <div class="card checker">
+          <i class="fab fa-youtube icon youtube"></i>
+          <h2>Check YouTube</h2>
+          <div class="platform-instructions">
+            <p><strong>Link:</strong> Paste full channel URL (e.g., https://youtube.com/@PWLittleChamps)<br>
+            <strong>Username:</strong> Use unique channel name with @ like "@PWLittlechamps" for "https://youtube.com/@PWLittleChamps"<br>
+            <strong>Toggle:</strong> Exact match or show all matching channels<br>
+            <strong>Note:</strong> No spaces allowed, case-sensitive matching</p>
+          </div>
+          <div class="search-mode-toggle">
+            <label class="toggle-switch">
+              <input type="checkbox" id="ytSearchMode" onchange="updateSearchMode('youtube')">
+              <span class="toggle-slider"></span>
+            </label>
+            <span class="toggle-label" id="ytModeLabel">Exact Match</span>
+          </div>
+          <div class="checker-input">
+            <input type="text" id="ytLinkInput" placeholder="Paste YouTube link (case-sensitive)" />
+          </div>
+          <div class="checker-input">
+            <input type="text" id="ytUserInput" placeholder="Enter YouTube username like @Channel (case-sensitive)" />
+            <button onclick="checkPlatform('youtube')">Check</button>
+          </div>
+          <div id="ytLinkResult" class="result"></div>
+          <div id="ytUserResult" class="result"></div>
+        </div>
+      </div>
+
+      <!-- Telegram Checker -->
+      <div class="checker-full-width">
+        <div class="card checker">
+          <i class="fab fa-telegram icon telegram"></i>
+          <h2>Check Telegram</h2>
+          <div class="platform-instructions">
+            <p><strong>Link:</strong> Paste full channel URL (e.g., t.me/channelname)<br>
+            <strong>Username:</strong> Use unique channel name like "PWGATEEDiscussiongroup" for "https://t.me/PWGATEEDiscussiongroup"<br>
+            <strong>Note:</strong> No spaces allowed, case-sensitive matching</p>
+          </div>
+          <div class="checker-input">
+            <input type="text" id="tgLinkInput" placeholder="Paste Telegram link (case-sensitive)" />
+          </div>
+          <div class="checker-input">
+            <input type="text" id="tgUserInput" placeholder="Enter Telegram username like @username (case-sensitive)" />
+            <button onclick="checkPlatform('telegram')">Check</button>
+          </div>
+          <div id="tgLinkResult" class="result"></div>
+          <div id="tgUserResult" class="result"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instagram Section (Separate) -->
+    <section class="instagram-section" id="instagram-section">
+      <div class="checker-full-width">
+        <div class="card checker">
+          <i class="fab fa-instagram icon instagram"></i>
+          <h2>Check Instagram</h2>
+          <div class="platform-instructions">
+            <p><strong>Link:</strong> Paste full profile URL (e.g., instagram.com/username)<br>
+            <strong>Username:</strong> Use unique handle name like "campus_ambassador_program" for "https://www.instagram.com/campus_ambassador_program?igsh=MW51NWJrNnNocm83Zw=="<br>
+            <strong>Note:</strong> No spaces allowed, case-sensitive matching</p>
+          </div>
+          <div class="checker-input">
+            <input type="text" id="instaLinkInput" placeholder="Paste Instagram link (case-sensitive)" />
+          </div>
+          <div class="checker-input">
+            <input type="text" id="instaUserInput" placeholder="Enter Instagram username like @username (case-sensitive)" />
+            <button onclick="checkPlatform('instagram')">Check</button>
+          </div>
+          <div id="instaLinkResult" class="result"></div>
+          <div id="instaUserResult" class="result"></div>
+        </div>
+      </div>
+    </section>
+    <!-- Bulk Link Checker -->
+    <section class="bulk-checker" id="bulk" style="display:none;">
+      <div class="checker-full-width">
+        <div class="card checker">
+          <i class="fab fa-youtube icon youtube"></i>
+          <h2>Bulk YouTube</h2>
+          <div class="platform-instructions">
+            <p><strong>Paste 1 item per line</strong>: full channel URL or @username. Exact match. Up to 50 lines.</p>
+          </div>
+          <div class="checker-input column">
+            <label class="bulk-label" for="bulkYoutubeInput">Links or @usernames (one per line)</label>
+            <textarea id="bulkYoutubeInput" rows="6" placeholder="https://youtube.com/@PWLittleChamps\n@PWLittleChamps"></textarea>
+            <button onclick="checkBulkLinks('youtube')">Check YouTube</button>
+          </div>
+          <div id="bulkYoutubeResult" class="result"></div>
+        </div>
+      </div>
+      <div class="checker-full-width">
+        <div class="card checker">
+          <i class="fab fa-telegram icon telegram"></i>
+          <h2>Bulk Telegram</h2>
+          <div class="platform-instructions">
+            <p><strong>Paste 1 item per line</strong>: full channel URL or @username. Exact match. Up to 50 lines.</p>
+          </div>
+          <div class="checker-input column">
+            <label class="bulk-label" for="bulkTelegramInput">Links or @usernames (one per line)</label>
+            <textarea id="bulkTelegramInput" rows="6" placeholder="https://t.me/PWGATEEDiscussiongroup\n@PWGATEEDiscussiongroup"></textarea>
+            <button onclick="checkBulkLinks('telegram')">Check Telegram</button>
+          </div>
+          <div id="bulkTelegramResult" class="result"></div>
+        </div>
+      </div>
+      <div class="checker-full-width">
+        <div class="card checker">
+          <i class="fab fa-instagram icon instagram"></i>
+          <h2>Bulk Instagram</h2>
+          <div class="platform-instructions">
+            <p><strong>Paste 1 item per line</strong>: full profile URL or @username. Exact match. Up to 50 lines.</p>
+          </div>
+          <div class="checker-input column">
+            <label class="bulk-label" for="bulkInstagramInput">Links or @usernames (one per line)</label>
+            <textarea id="bulkInstagramInput" rows="6" placeholder="https://www.instagram.com/campus_ambassador_program\n@campus_ambassador_program"></textarea>
+            <button onclick="checkBulkLinks('instagram')">Check Instagram</button>
+          </div>
+          <div id="bulkInstagramResult" class="result"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Designed & Developed for PhysicsWallah</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
